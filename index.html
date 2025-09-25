@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discovery Alert - AI Trade Alerts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1E40AF;
+            --secondary-blue: #3B82F6;
+            --light-blue: #EFF6FF;
+            --accent-gold: #F59E0B;
+            --gray-100: #F8FAFC;
+            --gray-200: #E2E8F0;
+            --gray-300: #CBD5E1;
+            --gray-400: #94A3B8;
+            --gray-500: #64748B;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1E293B;
+            --gray-900: #0F172A;
+            --alert-red: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--gray-600);
+            line-height: 1.6;
+            background-color: #fff;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--gray-800);
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1e3a8a;
+        }
+
+        .btn-secondary {
+            background-color: var(--accent-gold);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d97706;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-200) 100%);
+            padding: 100px 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-video {
+            flex: 1;
+            position: relative;
+            background-color: var(--gray-800);
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-video i {
+            font-size: 64px;
+            color: white;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .hero-video:hover i {
+            opacity: 1;
+        }
+
+        .hero-tagline {
+            text-align: center;
+            margin-top: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            color: var(--gray-500);
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background-color: white;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .problem-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 8px;
+            background-color: var(--gray-100);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .problem-icon {
+            font-size: 48px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .problem-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .advantage-box {
+            background-color: var(--light-blue);
+            border-left: 4px solid var(--primary-blue);
+            padding: 20px;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Service Sections */
+        .service-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .service-text {
+            flex: 1;
+        }
+
+        .service-visual {
+            flex: 1;
+            background-color: var(--gray-100);
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .service-list li {
+            padding: 10px 0;
+            font-size: 18px;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .service-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--primary-blue);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--gray-100);
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .why-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .why-icon {
+            font-size: 36px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 40px 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .comparison-table th {
+            background-color: var(--gray-800);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: var(--gray-100);
+        }
+
+        .comparison-table .highlight {
+            background-color: var(--light-blue);
+            font-weight: 600;
+        }
+
+        /* Workflow */
+        .workflow {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .workflow::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--gray-200);
+            z-index: 1;
+        }
+
+        .workflow-step {
+            background-color: white;
+            border: 2px solid var(--gray-200);
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .workflow-step:hover {
+            border-color: var(--primary-blue);
+            transform: scale(1.05);
+        }
+
+        .workflow-step i {
+            font-size: 24px;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+
+        .workflow-step span {
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* GxM Score */
+        .gx-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .gx-table th, .gx-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .gx-table th {
+            background-color: var(--gray-100);
+            font-weight: 600;
+        }
+
+        .gx-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .key-message {
+            background-color: #FEF3C7;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            text-align: center;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        /* Value Props */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--gray-100);
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .value-icon {
+            font-size: 48px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        /* Pricing */
+        .pricing-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .pricing-card {
+            flex: 1;
+            max-width: 400px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--primary-blue);
+            transform: scale(1.05);
+        }
+
+        .pricing-header {
+            padding: 30px;
+            background-color: var(--gray-100);
+        }
+
+        .pricing-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .pricing-price {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+
+        .pricing-period {
+            font-size: 18px;
+            color: var(--gray-500);
+        }
+
+        .pricing-features {
+            padding: 30px;
+        }
+
+        .pricing-features ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .pricing-features li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--primary-blue);
+        }
+
+        .pricing-footer {
+            padding: 30px;
+            background-color: var(--gray-100);
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background-color: var(--accent-gold);
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Tools Section */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .tool-card {
+            background-color: var(--gray-100);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tool-icon {
+            font-size: 48px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            background-color: var(--gray-100);
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question::after {
+            content: '\f107';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 20px;
+            display: none;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Target Audience */
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        .audience-card {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--gray-100);
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .audience-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .audience-icon {
+            font-size: 36px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--gray-800);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 20px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-700);
+            color: var(--gray-400);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                flex-direction: column;
+            }
+
+            .hero-title {
+                font-size: 42px;
+            }
+
+            .service-content {
+                flex-direction: column;
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .value-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .audience-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .workflow::before {
+                display: none;
+            }
+
+            .workflow-step {
+                margin-bottom: 30px;
+            }
+
+            .pricing-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .why-grid,
+            .value-grid,
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .audience-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">AI Trade Alerts - Your Weekly Mining Intelligence</h1>
+                    <p class="hero-subtitle">Cut through 500+ daily ASX announcements. Get 5-10 weekly AI-powered alerts highlighting the drilling results that matter most. Alerts delivered within seconds of ASX release.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn btn-primary">Get My 14-Day Free Trial</a>
+                        <a href="#" class="btn btn-outline">Watch the AI Trade Alerts Demo</a>
+                    </div>
+                </div>
+                <div class="hero-video">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+            </div>
+            <p class="hero-tagline">Independent. Clear. Actionable.</p>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section section">
+        <div class="container">
+            <h2 class="section-title">Why Most Investors Miss Discovery Opportunities</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Manual monitoring misses 90%</h3>
+                    <p>With over 500 daily ASX announcements, manual tracking is inefficient and incomplete.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Can't compare commodities</h3>
+                    <p>Different commodities have varying values, making direct comparison difficult.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>React too late</h3>
+                    <p>By the time you analyze results, the market has already moved.</p>
+                </div>
+            </div>
+            <div class="advantage-box">
+                Discovery Alert Advantage: First-in-world solution
+            </div>
+        </div>
+    </section>
+
+    <!-- Primary Service Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Our Primary Service: AI Trade Alerts</h2>
+            <div class="service-content">
+                <div class="service-text">
+                    <ul class="service-list">
+                        <li>GxM score for standardized comparison</li>
+                        <li>Market cap evaluation</li>
+                        <li>Cash position analysis</li>
+                        <li>Drill context interpretation</li>
+                        <li>Project details and location</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">See Alert Examples</a>
+                </div>
+                <div class="service-visual">
+                    <div style="background-color: white; border-radius: 8px; padding: 20px; width: 100%; max-width: 400px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                        <div style="text-align: left; margin-bottom: 15px;">
+                            <div style="font-weight: 600; font-size: 18px; margin-bottom: 5px;">AI Trade Alert</div>
+                            <div style="font-size: 14px; color: var(--gray-500);">Company: XYZ Mining Ltd</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                            <div>
+                                <div style="font-size: 14px; color: var(--gray-500);">GxM Score</div>
+                                <div style="font-size: 24px; font-weight: 700; color: var(--primary-blue);">8.7</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 14px; color: var(--gray-500);">Market Cap</div>
+                                <div style="font-size: 18px; font-weight: 600;">$45M</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 14px; color: var(--gray-500);">Cash</div>
+                                <div style="font-size: 18px; font-weight: 600;">$12M</div>
+                            </div>
+                        </div>
+                        <div style="background-color: var(--gray-100); padding: 10px; border-radius: 4px; font-size: 14px;">
+                            <strong>Drill Result:</strong> 10m @ 5.2g/t AuEq from 152m
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h4>Coverage</h4>
+                    <p>Scans 500+ daily announcements</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4>Analysis</h4>
+                    <p>Proprietary three-factor system</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4>Speed</h4>
+                    <p>Alerts within seconds of release</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h4>Standardization</h4>
+                    <p>GxM score for universal comparison</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secondary Service Section -->
+    <section class="section" style="background-color: var(--gray-100);">
+        <div class="container">
+            <h2 class="section-title">Discovery Alerts: When All Criteria Align</h2>
+            <div class="service-content">
+                <div class="service-text">
+                    <p>Discovery Alerts are automatic SMS escalations triggered when all three factors converge:</p>
+                    <ul class="service-list">
+                        <li>High GxM score</li>
+                        <li>Appropriate market cap</li>
+                        <li>Significant discovery drilling</li>
+                    </ul>
+                    <p>Receive only 2-10 of these high-conviction alerts per year.</p>
+                    <a href="#" class="btn btn-outline">Understand the Triggers</a>
+                </div>
+                <div class="service-visual">
+                    <div style="position: relative; width: 100%; max-width: 400px;">
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 150px; height: 150px; background-color: var(--accent-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2; color: white; font-weight: 700; font-size: 18px; text-align: center; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);">
+                            DISCOVERY ALERT
+                        </div>
+                        <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 120px; background-color: var(--primary-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 1; color: white; font-weight: 600; font-size: 16px; text-align: center;">
+                            GxM Score
+                        </div>
+                        <div style="position: absolute; bottom: 0; left: 20px; width: 120px; height: 120px; background-color: var(--secondary-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 1; color: white; font-weight: 600; font-size: 16px; text-align: center;">
+                            Market Cap
+                        </div>
+                        <div style="position: absolute; bottom: 0; right: 20px; width: 120px; height: 120px; background-color: var(--gray-700); border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 1; color: white; font-weight: 600; font-size: 16px; text-align: center;">
+                            Drill Context
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Comparison Table -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Service Comparison</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>AI Trade Alerts</th>
+                        <th>Discovery Alerts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Frequency</td>
+                        <td class="highlight">5-10 per week</td>
+                        <td>2-10 per year</td>
+                    </tr>
+                    <tr>
+                        <td>Delivery Method</td>
+                        <td class="highlight">Email</td>
+                        <td>SMS</td>
+                    </tr>
+                    <tr>
+                        <td>Purpose</td>
+                        <td class="highlight">Comprehensive monitoring</td>
+                        <td>High-conviction opportunities</td>
+                    </tr>
+                    <tr>
+                        <td>Use Case</td>
+                        <td class="highlight">Active trading and research</td>
+                        <td>Passive monitoring</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="text-align: center; margin-top: 20px;">Discovery Alerts are automatic escalations of AI Trade Alerts</p>
+        </div>
+    </section>
+
+    <!-- System Workflow -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">How Our System Works</h2>
+            <div class="workflow">
+                <div class="workflow-step">
+                    <i class="fas fa-file-alt"></i>
+                    <span>ASX Announcement</span>
+                </div>
+                <div class="workflow-step">
+                    <i class="fas fa-search"></i>
+                    <span>AI Scanning</span>
+                </div>
+                <div class="workflow-step">
+                    <i class="fas fa-cogs"></i>
+                    <span>Three-Factor Analysis</span>
+                </div>
+                <div class="workflow-step">
+                    <i class="fas fa-calculator"></i>
+                    <span>GxM Scoring</span>
+                </div>
+                <div class="workflow-step">
+                    <i class="fas fa-bell"></i>
+                    <span>Alert Delivery</span>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 40px; font-size: 18px;">Alerts within seconds vs 20-minute delayed data</p>
+        </div>
+    </section>
+
+    <!-- GxM Score Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Understanding the GxM Score</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">The GxM (Gold Equivalent) score standardizes different commodities into a common benchmark, enabling direct comparison across the entire mining sector.</p>
+            <table class="gx-table">
+                <thead>
+                    <tr>
+                        <th>Commodity</th>
+                        <th>Conversion Rate</th>
+                        <th>Example Calculation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Gold</td>
+                        <td>1:1</td>
+                        <td>10g/t = 10g/t AuEq</td>
+                    </tr>
+                    <tr>
+                        <td>Copper</td>
+                        <td>0.005:1</td>
+                        <td>2% = 100g/t AuEq</td>
+                    </tr>
+                    <tr>
+                        <td>Lithium</td>
+                        <td>0.0001:1</td>
+                        <td>1% = 100g/t AuEq</td>
+                    </tr>
+                    <tr>
+                        <td>Nickel</td>
+                        <td>0.003:1</td>
+                        <td>1.5% = 45g/t AuEq</td>
+                    </tr>
+                    <tr>
+                        <td>Silver</td>
+                        <td>0.015:1</td>
+                        <td>300g/t = 4.5g/t AuEq</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="key-message">
+                Don't limit your opportunities to commodities you already know
+            </div>
+            <div style="text-align: center;">
+                <a href="#" class="btn btn-secondary">Try the Metal Equivalent Calculator</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Propositions -->
+    <section class="section" style="background-color: var(--gray-100);">
+        <div class="container">
+            <h2 class="section-title">Why Investors Choose Discovery Alert</h2>
+            <div class="value-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h4>Three-factor analysis</h4>
+                    <p>Our proprietary system evaluates GxM, market cap, and drill context</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4>Real-time advantage</h4>
+                    <p>Alerts delivered within seconds of ASX release</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h4>Clarity</h4>
+                    <p>Standardized metrics for easy comparison</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Independence</h4>
+                    <p>100% automated - companies cannot influence alerts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discovery Potential -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Why We Focus on Discovery</h2>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto 40px;">
+                <p>Discovery drilling represents the highest potential for value creation in mining. Our three-factor formula identifies opportunities with the greatest discovery potential:</p>
+                <div style="margin: 40px 0; font-size: 24px; font-weight: 600;">
+                    GxM Score + Market Cap + Discovery Drilling = Discovery Potential
+                </div>
+                <p>Historical performance shows that when these factors align, significant discoveries often follow.</p>
+            </div>
+            <div style="text-align: center;">
+                <a href="#" class="btn btn-primary">View Historical Discoveries</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools & Resources -->
+    <section class="section" style="background-color: var(--gray-100);">
+        <div class="container">
+            <h2 class="section-title">Tools & Resources</h2>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Metal Equivalent Calculator</h3>
+                    <p>Convert any commodity to gold equivalent for standardized comparison</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: 15px;">Access Tool</a>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Residual Grade Calculator</h3>
+                    <p>Analyze drill results to identify residual grade potential</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: 15px;">Access Tool</a>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Learning Resources</h3>
+                    <p>Educational materials to enhance your mining investment knowledge</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: 15px;">Explore</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Start Your 14-Day Free Trial</h2>
+            <div class="pricing-container">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Monthly</h3>
+                        <div class="pricing-price">$99.99</div>
+                        <div class="pricing-period">per month</div>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li>5-10 weekly AI Trade Alerts</li>
+                            <li>Discovery Alerts (SMS escalation)</li>
+                            <li>Full access to tools & resources</li>
+                            <li>Email support</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-footer">
+                        <a href="#" class="btn btn-primary">Start Free Trial</a>
+                    </div>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="ribbon">Save $200+</div>
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Annual</h3>
+                        <div class="pricing-price">$995</div>
+                        <div class="pricing-period">per year</div>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li>5-10 weekly AI Trade Alerts</li>
+                            <li>Discovery Alerts (SMS escalation)</li>
+                            <li>Full access to tools & resources</li>
+                            <li>Priority email support</li>
+                            <li>Annual performance report</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-footer">
+                        <a href="#" class="btn btn-primary">Start Free Trial</a>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 40px; color: var(--alert-red); font-weight: 600;">Limited time offer</p>
+        </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section class="section" style="background-color: var(--gray-100);">
+        <div class="container">
+            <h2 class="section-title">Who Uses Discovery Alert</h2>
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4>Retail Investors</h4>
+                    <p>Individual investors seeking mining opportunities</p>
+                </div>
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h4>Fund Managers</h4>
+                    <p>Professional fund managers tracking discoveries</p>
+                </div>
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Active Traders</h4>
+                    <p>Traders capitalizing on discovery news</p>
+                </div>
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h4>New Market Entrants</h4>
+                    <p>Investors new to mining sector</p>
+                </div>
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h4>Resource Enthusiasts</h4>
+                    <p>Mining sector enthusiasts and hobbyists</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">How does the 14-day free trial work?</div>
+                    <div class="faq-answer">
+                        <p>After signing up, you'll get full access to all features for 14 days. No credit card required to start. If you choose to continue, simply select a plan and enter your payment details.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What's included in the AI Trade Alerts?</div>
+                    <div class="faq-answer">
+                        <p>Each alert includes the GxM score, market cap, cash position, drill context, and project details. We also provide a brief analysis of why the result is significant.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How often will I receive alerts?</div>
+                    <div class="faq-answer">
+                        <p>AI Trade Alerts: 5-10 per week. Discovery Alerts: 2-10 per year. The frequency depends on market activity and the quality of drilling results.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I cancel anytime?</div>
+                    <div class="faq-answer">
+                        <p>Yes, you can cancel your subscription at any time. There are no cancellation fees or long-term commitments.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How is the GxM score calculated?</div>
+                    <div class="faq-answer">
+                        <p>The GxM score converts different commodities to gold equivalent using current market prices, allowing for standardized comparison across all commodities.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Is my data secure?</div>
+                    <div class="faq-answer">
+                        <p>Yes, we use industry-standard encryption and security practices to protect your data. We never share your personal information with third parties.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>Regulatory Disclosures</h4>
+                    <ul>
+                        <li><a href="#">Financial Services Guide</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Disclaimers</h4>
+                    <ul>
+                        <li><a href="#">General Advice Warning</a></li>
+                        <li><a href="#">Past Performance</a></li>
+                        <li><a href="#">Risk Disclosure</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Media Inquiries</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Stay Updated</h4>
+                    <p>Subscribe to our newsletter for the latest mining intelligence.</p>
+                    <form style="margin-top: 15px;">
+                        <input type="email" placeholder="Your email" style="width: 100%; padding: 10px; margin-bottom: 10px; border: none; border-radius: 4px;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Discovery Alert. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                faqItem.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
